@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rationality and first-order limits (Section 4)</title>
+<link rel="next" href="sect0005.html" title="Master inequalities (Section 5)" />
+<link rel="prev" href="sect0003.html" title="Fixed points as sums over quotient graphs (Section 3)" />
+<link rel="up" href="index.html" title="Drbm" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Drbm</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Main results (Section 1.4)</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The model and notation (Section 2)</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Fixed points as sums over quotient graphs (Section 3)</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Rationality and first-order limits (Section 4)</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Master inequalities (Section 5)</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The adjacency matrix (Section 6)</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000005">4 Rationality and first-order limits (Section 4)</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:degree">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.1</span>
+    <span class="lemma_thmtitle">Degree estimate</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:degree">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  For \(q\ge 1\) put \(d_j=\min (d,\lfloor q/(j+1)\rfloor )\) and \(D_q=2|A|\sum _{j=0}^{q-1}d_j\). Then \(\sum _{j=0}^{q-1}d_j\le q(1+\log d)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000019">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Compare with \(\int _1^q\min (d,q/t)\, dt\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:cycle">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.2</span>
+    <span class="lemma_thmtitle">Quotients contain a cycle</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:cycle">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000020"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:quotient">Definition 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(w\ne e\) reduced and \(\approx \in Q(w)\), \(\Gamma (w,\approx )\) is connected and \(|E|\ge |V|\); if \(|E|=|V|\) then \(\Gamma \) has exactly one cycle. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000020">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The walk covers \(\Gamma \) and never reverses an edge. In a tree a non-reversing walk would have to turn around at a farthest vertex. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:rationality">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.3</span>
+    <span class="theorem_thmtitle">Rationality of expected fixed points</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:rationality">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000021"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#lem:fixed-decomp">Lemma 3.2</a></li>
+          
+          <li><a href="sect0003.html#lem:embeddings">Lemma 3.4</a></li>
+          
+          <li><a href="sect0004.html#lem:degree">Lemma 4.1</a></li>
+          
+          <li><a href="sect0004.html#lem:cycle">Lemma 4.2</a></li>
+          
+          <li><a href="sect0003.html#lem:fixed-decomp">Lemma 3.2</a></li>
+          
+          <li><a href="sect0003.html#lem:embeddings">Lemma 3.4</a></li>
+          
+          <li><a href="sect0004.html#lem:degree">Lemma 4.1</a></li>
+          
+          <li><a href="sect0004.html#lem:cycle">Lemma 4.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(w\in \mathbb {F}_d\) of length \(q\ge 1\) there is a polynomial \(f_w\) of degree at most \(D_q\) such that for all admissible \(N\ge q/\pi _*\), </p>
+<div class="displaymath" id="a0000000022">
+  \[  \mathbb {E}|\operatorname {Fix}(w,\sigma )|=\frac{f_w(1/N)}{g_q(1/N)},\qquad g_q(x)=\prod _{a\in A}\prod _{j=1}^{q-1}\Bigl(1-\frac{jx}{\pi (a)}\Bigr)^{2d_j}.  \]
+</div>
+<p> \(g_q\) depends only on \(q,d,\pi \), has \(g_q(0)=1\) and degree at most \(D_q\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000021">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Each \(\mathrm{Emb}_\Gamma \) has denominator dividing \(\prod _a\prod _{j{\lt}q}(N\pi (a)-j)^{2d_j}\); reverse the polynomials and use \(|E|\ge |V|\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:first-order">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4.4</span>
+    <span class="theorem_thmtitle">First-order limit</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#thm:first-order">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000023"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#thm:rationality">Theorem 4.3</a></li>
+          
+          <li><a href="sect0004.html#thm:rationality">Theorem 4.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   For \(w\in \mathbb {F}_d\setminus \{ e\} \) the limit \(\operatorname {fix}(w)=\lim _N\mathbb {E}|\operatorname {Fix}(w,\sigma )|\) exists, and \(\operatorname {fix}(gwg^{-1})=\operatorname {fix}(w)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000023">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The limit is \(f_w(0)\); conjugation does not change \(|\operatorname {Fix}|\). </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:cycle-formula">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">4.5</span>
+    <span class="proposition_thmtitle">Cycle formula</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#prop:cycle-formula">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:transition">Definition 2.6</a></li>
+          
+          <li><a href="sect0002.html#lem:Pi-props">Lemma 2.7</a></li>
+          
+          <li><a href="sect0003.html#lem:fixed-decomp">Lemma 3.2</a></li>
+          
+          <li><a href="sect0003.html#lem:embeddings">Lemma 3.4</a></li>
+          
+          <li><a href="sect0004.html#lem:cycle">Lemma 4.2</a></li>
+          
+          <li><a href="sect0003.html#lem:fixed-decomp">Lemma 3.2</a></li>
+          
+          <li><a href="sect0003.html#lem:embeddings">Lemma 3.4</a></li>
+          
+          <li><a href="sect0004.html#lem:cycle">Lemma 4.2</a></li>
+          
+          <li><a href="sect0002.html#lem:Pi-props">Lemma 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(w\in \mathcal{Z}_t\) and write \(w=u^k\) with \(u\) not a proper power. Then \(\operatorname {fix}(w)=\sum _{j\mid k}c(u^j)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Only quotients with \(|E|=|V|\) contribute; these are cycles with \(j|u|\) vertices for \(j\mid k\), with leading coefficient the trace of a product of \(\Pi \)’s. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:repetition">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.6</span>
+    <span class="lemma_thmtitle">Repetition bijection</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lem:repetition">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:words">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(t\ge 1\). For \(\alpha \in \mathcal{Z}_t\) with \(\alpha =u^k\) and \(u\) not a proper power, and \(j\mid k\), put \(\Phi (\alpha ,j)=(u^j,k/j)\). Then \(\Phi \) is a bijection from \(\{ (\alpha ,j):\alpha \in \mathcal{Z}_t,\, j\mid k\} \) onto \(\{ (\beta ,k'):\beta \in \mathcal{Z}_m,\  mk'=t\} \), and \(\Phi (\alpha ,j)=(\beta ,k')\) implies \(\alpha =\beta ^{k'}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000025">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The inverse sends \((\beta ,k')\) to \((\beta ^{k'},j)\) where \(\beta =u^j\) with \(u\) the root of \(\beta \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0003.html" title="Fixed points as sums over quotient graphs (Section 3)"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Drbm"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0005.html" title="Master inequalities (Section 5)"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

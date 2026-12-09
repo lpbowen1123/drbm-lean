@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The adjacency matrix (Section 6)</title>
+<link rel="prev" href="sect0005.html" title="Master inequalities (Section 5)" />
+<link rel="up" href="index.html" title="Drbm" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Drbm</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Main results (Section 1.4)</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">The model and notation (Section 2)</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Fixed points as sums over quotient graphs (Section 3)</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Rationality and first-order limits (Section 4)</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Master inequalities (Section 5)</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0006.html"><span class="toc_ref">6</span> <span class="toc_entry">The adjacency matrix (Section 6)</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000007">6 The adjacency matrix (Section 6)</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:walkcounts">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.1</span>
+    <span class="definition_thmtitle">Walk counts</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def:walkcounts">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:words">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For \(q\ge 0\) and \(w\in \mathbb {F}_d\), \(n_q(|w|)\) is the number of \((\ell _1,\dots ,\ell _q)\in S^q\) with \(\ell _1\cdots \ell _q=w\) in \(\mathbb {F}_d\). (It depends only on \(|w|\).) For \(p\ge 1\) put \(n'_q(p)=n_q(p)+\sum _{m\ge 1}(r-1)r^{m-1}n_q(p+2m)\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:nu1-moments">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.2</span>
+    <span class="lemma_thmtitle">Moments of \(\nu _1\)</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:nu1-moments">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000033"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0005.html#thm:master-poly">Theorem 5.5</a></li>
+          
+          <li><a href="sect0004.html#thm:rationality">Theorem 4.3</a></li>
+          
+          <li><a href="sect0004.html#thm:first-order">Theorem 4.4</a></li>
+          
+          <li><a href="sect0006.html#def:walkcounts">Definition 6.1</a></li>
+          
+          <li><a href="sect0005.html#thm:master-poly">Theorem 5.5</a></li>
+          
+          <li><a href="sect0004.html#thm:rationality">Theorem 4.3</a></li>
+          
+          <li><a href="sect0004.html#thm:first-order">Theorem 4.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For the adjacency polynomial (\(D=1\), \(q_0=1\), \(K=2d\)) and every \(q\ge 1\), \(\nu _1(x^q)=\sum _{w\ne e}n_q(|w|)\operatorname {fix}(w)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000033">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Expand \(A_N^q=\sum S_N(\ell _1\cdots \ell _q)\), take trace and expectation, differentiate at \(0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:conjugates">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.3</span>
+    <span class="lemma_thmtitle">Conjugates of a cyclically reduced word</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:conjugates">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000034"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:words">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For \(z\in \mathcal{Z}_p\) and \(m\ge 0\), the number of reduced \(u\) of length \(m\) with \(uzu^{-1}\) reduced is \(1\) if \(m=0\) and \((r-1)r^{m-1}\) if \(m\ge 1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000034">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>The last letter of \(u\) avoids two letters; each earlier letter has \(r\) choices. </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:nu1-grouped">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">6.4</span>
+    <span class="corollary_thmtitle">Moments of \(\nu _1\), grouped by cycle length</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#cor:nu1-grouped">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#lem:nu1-moments">Lemma 6.2</a></li>
+          
+          <li><a href="sect0006.html#lem:conjugates">Lemma 6.3</a></li>
+          
+          <li><a href="sect0004.html#thm:first-order">Theorem 4.4</a></li>
+          
+          <li><a href="sect0006.html#lem:nu1-moments">Lemma 6.2</a></li>
+          
+          <li><a href="sect0006.html#lem:conjugates">Lemma 6.3</a></li>
+          
+          <li><a href="sect0004.html#thm:first-order">Theorem 4.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   \(\nu _1(x^q)=\sum _{p=1}^qn'_q(p)\sum _{z\in \mathcal{Z}_p}\operatorname {fix}(z)\) for all \(q\ge 1\). (Equation (6.1).) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000035">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Write each \(w\ne e\) uniquely as \(uzu^{-1}\) with \(z\) cyclically reduced; \(\operatorname {fix}(w)=\operatorname {fix}(z)\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:B">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.5</span>
+    <span class="definition_thmtitle">Color non-backtracking matrix</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def:B">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:transition">Definition 2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   \(B\) has rows and columns indexed by \(S\times A\) with \(B_{(\ell ,a),(\ell ',c)}=1[\ell '\ne \ell ^{-1}]\, \Pi _{\ell ^{-1}}(a,c)\). Every row sums to \(r\), so \(r\) is an eigenvalue. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:trace-B">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.6</span>
+    <span class="lemma_thmtitle">Traces of powers of \(B\)</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:trace-B">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:B">Definition 6.5</a></li>
+          
+          <li><a href="sect0002.html#def:transition">Definition 2.6</a></li>
+          
+          <li><a href="sect0002.html#lem:Pi-props">Lemma 2.7</a></li>
+          
+          <li><a href="sect0002.html#lem:Pi-props">Lemma 2.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For every \(n\ge 1\), \(\operatorname {Tr}B^n=\sum _{z\in \mathcal{Z}_n}c(z)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Expand the trace as a sum over sequences \((\ell _j,a_j)\); the indicators force cyclic reducedness. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:cycle-identity">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.7</span>
+    <span class="lemma_thmtitle">Cycle identity</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:cycle-identity">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#prop:cycle-formula">Proposition 4.5</a></li>
+          
+          <li><a href="sect0004.html#lem:repetition">Lemma 4.6</a></li>
+          
+          <li><a href="sect0006.html#lem:trace-B">Lemma 6.6</a></li>
+          
+          <li><a href="sect0004.html#prop:cycle-formula">Proposition 4.5</a></li>
+          
+          <li><a href="sect0004.html#lem:repetition">Lemma 4.6</a></li>
+          
+          <li><a href="sect0006.html#lem:trace-B">Lemma 6.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For every \(p\ge 1\), \(\sum _{z\in \mathcal{Z}_p}\operatorname {fix}(z)=\sum _{n\mid p}\operatorname {Tr}B^n\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000037">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply Proposition&#160;<a href="sect0004.html#prop:cycle-formula">4.5</a>, reindex via the bijection \(\Phi \), then use Lemma&#160;<a href="sect0006.html#lem:trace-B">6.6</a>. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:walk-gf">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">6.8</span>
+    <span class="lemma_thmtitle">Generating function of walk counts</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:walk-gf">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000038"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:walkcounts">Definition 6.1</a></li>
+          
+          <li><a href="sect0006.html#lem:conjugates">Lemma 6.3</a></li>
+          
+          <li><a href="sect0006.html#lem:conjugates">Lemma 6.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   Let \(y=y(t)\) be the power series with \(y(0)=0\) and \(y=t(1+ry^2)\). Then, as power series in \(t\), for \(p\ge 0\), \(\sum _qn_q(p)t^q=\frac{1+ry^2}{1-y^2}\, y^p\), and for \(p\ge 1\), \(\sum _qn'_q(p)t^q=\frac{1+ry^2}{1-ry^2}\, y^p\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000038">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> First-passage decomposition gives \(y=t+rty^2\); a walk to distance \(p\) splits at its first visit to the target. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:nu1-gf">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">6.9</span>
+    <span class="proposition_thmtitle">Generating function of \(\nu _1\)</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#prop:nu1-gf">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000039"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#cor:nu1-grouped">Corollary 6.4</a></li>
+          
+          <li><a href="sect0006.html#lem:walk-gf">Lemma 6.8</a></li>
+          
+          <li><a href="sect0006.html#lem:cycle-identity">Lemma 6.7</a></li>
+          
+          <li><a href="sect0006.html#cor:nu1-grouped">Corollary 6.4</a></li>
+          
+          <li><a href="sect0006.html#lem:walk-gf">Lemma 6.8</a></li>
+          
+          <li><a href="sect0006.html#lem:cycle-identity">Lemma 6.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   As formal power series in \(t\), with \(y=y(t)\), </p>
+<div class="displaymath" id="a0000000040">
+  \[  \sum _{q\ge 1}\nu _1(x^q)t^q=\frac{1+ry^2}{1-ry^2}\sum _{m\ge 1}\operatorname {Tr}\bigl[By^m(I-By^m)^{-1}\bigr].  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000039">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Combine (6.1), the walk generating function and the cycle identity; \(\sum _{m,n}y^{mn}\operatorname {Tr}B^n\) is the stated sum. </p>
+
+  </div>
+</div>
+<div class="example_thmwrapper theorem-style-definition" id="ex:check">
+  <div class="example_thmheading">
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">6.10</span>
+    <span class="example_thmtitle">A check</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#ex:check">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#prop:nu1-gf">Proposition 6.9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="example_thmcontent">
+  <p>   For one color and \(d=3\) (\(r=5\)), \(B\) has eigenvalues \(5\), \(1\) (three times) and \(-1\) (twice); the coefficient of \(t^2\) on the right of Proposition&#160;<a href="sect0006.html#prop:nu1-gf">6.9</a> is \(\sum _\zeta (\zeta ^2+\zeta )=36\), matching \(24\cdot 1+6\cdot 2=36=\nu _1(x^2)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000041">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Direct computation: a good first concrete test in Lean. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:support-nu1">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">6.11</span>
+    <span class="theorem_thmtitle">First-order support for the adjacency operator</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#thm:support-nu1">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#prop:nu1-gf">Proposition 6.9</a></li>
+          
+          <li><a href="sect0005.html#thm:master-smooth">Theorem 5.6</a></li>
+          
+          <li><a href="sect0005.html#lem:support-moments">Lemma 5.4</a></li>
+          
+          <li><a href="sect0006.html#def:B">Definition 6.5</a></li>
+          
+          <li><a href="sect0006.html#prop:nu1-gf">Proposition 6.9</a></li>
+          
+          <li><a href="sect0005.html#thm:master-smooth">Theorem 5.6</a></li>
+          
+          <li><a href="sect0005.html#lem:support-moments">Lemma 5.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Let \(E\) be the multiset of eigenvalues \(\zeta \) of \(B\) with \(|\zeta |{\gt}\sqrt r\). Then every \(\zeta \in E\) is real, \(\sqrt r{\lt}|\zeta |\le r\), and \(\operatorname {supp}\bigl(\nu _1-\sum _{\zeta \in E}\delta _{\lambda _\zeta }\bigr)\subset [-2\sqrt r,2\sqrt r]\), where \(\lambda _\zeta =\zeta +r/\zeta \). Moreover \(2\sqrt r{\lt}|\lambda _\zeta |\le 2d\) for \(\zeta \in E\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Write \(\nu _1(h_t)\) as a holomorphic function of \(t\); pull back via \(t=y/(1+ry^2)\) on the disk \(|y|{\lt}r^{-1/2}\); locate poles of the right side; subtract the atoms; apply Cauchy’s estimate and Lemma&#160;<a href="sect0005.html#lem:support-moments">5.4</a>. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:R1">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6.12</span>
+    <span class="definition_thmtitle">\(R_1\)</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def:R1">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:B">Definition 6.5</a></li>
+          
+          <li><a href="sect0006.html#thm:support-nu1">Theorem 6.11</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   Let \(E^\circ \) be \(E\) with one copy of \(r\) removed and \(R_1=\max (\{ 2\sqrt r\} \cup \{ |\lambda _\zeta |:\zeta \in E^\circ \} )\). </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="cor:second-eigenvalue">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">6.13</span>
+    <span class="corollary_thmtitle">Second eigenvalue</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#cor:second-eigenvalue">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000043"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#thm:support-nu1">Theorem 6.11</a></li>
+          
+          <li><a href="sect0005.html#thm:master-smooth">Theorem 5.6</a></li>
+          
+          <li><a href="sect0006.html#def:R1">Definition 6.12</a></li>
+          
+          <li><a href="sect0002.html#def:operators">Definition 2.5</a></li>
+          
+          <li><a href="sect0006.html#thm:support-nu1">Theorem 6.11</a></li>
+          
+          <li><a href="sect0005.html#thm:master-smooth">Theorem 5.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   For every \(\varepsilon {\gt}0\), \(\mathbb {P}(\| A_N^\circ \| \ge R_1+\varepsilon )=O_\varepsilon (1/N)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000043">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Apply Theorem&#160;<a href="sect0005.html#thm:master-smooth">5.6</a> with \(m=2\) to a smooth bump \(h\) vanishing on \([-R_1-\varepsilon /3,R_1+\varepsilon /3]\) and equal to \(1\) outside \((-R_1-2\varepsilon /3,R_1+2\varepsilon /3)\), after removing the constant eigenvector; then Markov’s inequality. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:two-colors">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">6.14</span>
+    <span class="proposition_thmtitle">Two colors</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#prop:two-colors">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000044"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:B">Definition 6.5</a></li>
+          
+          <li><a href="sect0006.html#def:R1">Definition 6.12</a></li>
+          
+          <li><a href="sect0006.html#cor:second-eigenvalue">Corollary 6.13</a></li>
+          
+          <li><a href="sect0006.html#def:B">Definition 6.5</a></li>
+          
+          <li><a href="sect0006.html#def:R1">Definition 6.12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   Let \(A=\{ 1,2\} \), \(\pi \) uniform, \(\theta \in (-1,1)\) rational, and for every \(i\) let \(\pi _i(a,a)=(1+\theta )/4\) and \(\pi _i(a,b)=(1-\theta )/4\) for \(a\ne b\). Then \(R_1=2\sqrt r\) if \(|\theta |\le r^{-1/2}\) and \(R_1=r|\theta |+1/|\theta |\) if \(|\theta |{\gt}r^{-1/2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000044">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Here \(B=M\otimes \Pi \) with \(M=J-\Sigma \); the eigenvalues of \(B\) are \(r,r\theta ,\pm 1,\pm \theta \). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0005.html" title="Master inequalities (Section 5)"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Drbm"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

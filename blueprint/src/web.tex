@@ -11,8 +11,32 @@
 \usepackage[showmore, dep_graph]{blueprint}
 
 
-\input{macros/common}
-\input{macros/web}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\Fd}{\mathbb{F}_d}
+\providecommand{\Fix}{\operatorname{Fix}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\tr}{\operatorname{tr}}
+\providecommand{\Prob}{\mathbb{P}}
+\providecommand{\Ex}{\mathbb{E}}
+\providecommand{\cZ}{\mathcal{Z}}
+\providecommand{\fix}{\operatorname{fix}}
+\providecommand{\supp}{\operatorname{supp}}
+\providecommand{\rad}{\operatorname{rad}}
+\providecommand{\ff}[2]{(#1)_{#2}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\input{macros/web.tex}
 
 \home{https://lpbowen1123.github.io/drbm-lean}
 \github{https://github.com/lpbowen1123/drbm-lean}

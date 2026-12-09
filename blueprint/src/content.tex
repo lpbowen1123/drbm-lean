@@ -1,7 +1,564 @@
-% In this file you should put the actual content of the blueprint.
-% It will be used both by the web and the print version.
-% It should *not* include the \begin{document}
+% ---------------------------------------------------------------------
+% Blueprint for: L. Bowen, "Strong convergence of the degree regular
+% block model by the polynomial method" (Sections 1.4 and 2--6).
 %
-% If you want to split the blueprint content into several files then
-% the current file can be a simple sequence of \input. Otherwise It
-% can start with a \section or \chapter for instance.
+% HOW TO USE
+%  * \label     : node id (used by \uses).
+%  * \lean{..}  : name of the Lean declaration. These are COMMENTED OUT
+%                 (%\lean{...}) so the blueprint builds before the Lean
+%                 code exists. Uncomment a line once a Lean declaration
+%                 with that name exists (a stub ending in `sorry` is fine).
+%  * \leanok    : add inside a statement once its Lean *statement* compiles,
+%                 and inside the proof once the Lean *proof* has no sorry.
+%  * \uses{..}  : dependencies; these become arrows in the dependency graph.
+%  * \notready  : marks a statement you are not sure is correct yet.
+%
+% Sections 7--13 of the paper are not yet included.
+% ---------------------------------------------------------------------
+
+\chapter{Main results (Section 1.4)}
+
+\begin{theorem}[Strong convergence]
+  \label{thm:main}
+  %\lean{DRBM.strong_convergence}
+  \uses{def:colordata, def:model, def:operators}
+  Let $D \ge 1$ and $P \in M_D(\C)\otimes \C[\Fd]$. Let $U_N$ be the representation of $\Fd$
+  on $\mathbf 1^\perp\subset\C^N$ by permutation matrices. Then, as $N\to\infty$ along admissible
+  sizes, $\|P(U_N)\| \to \|P(\lambda\oplus\kappa^0)\|$ in probability. Moreover, for every
+  $\varepsilon>0$,
+  $\Prob\big(\|P(U_N)\|\ge\|P(\lambda\oplus\kappa^0)\|+\varepsilon\big)=O(1/N)$.
+\end{theorem}
+
+\begin{proof}
+  Sections 7--13 of the paper (not yet in this blueprint).
+\end{proof}
+
+\begin{theorem}[Second eigenvalue]
+  \label{thm:second-eigenvalue}
+  %\lean{DRBM.second_eigenvalue}
+  \uses{def:colordata, def:model, def:operators, def:B, def:R1}
+  For every $\varepsilon>0$, $\Prob(\|A^\circ_N\|\ge R_1+\varepsilon)=O(1/N)$.
+\end{theorem}
+
+\begin{proof}
+  \uses{cor:second-eigenvalue}
+  This is Corollary~\ref{cor:second-eigenvalue}.
+\end{proof}
+
+\chapter{The model and notation (Section 2)}
+
+\begin{definition}[Free group, words, cyclically reduced words]
+  \label{def:words}
+  %\lean{DRBM.Letter, DRBM.cycRed}
+  Fix $d\ge2$ and $r:=2d-1$. $\Fd$ is the free group on $s_1,\dots,s_d$; the $2d$ letters are
+  $S=\{s_i^{\pm1}\}$. A reduced word $\ell_1\cdots\ell_k$ ($k\ge1$) is \emph{cyclically reduced}
+  if $\ell_1\ne\ell_k^{-1}$. Let $\cZ_n$ be the set of cyclically reduced words of length $n\ge1$.
+\end{definition}
+
+\begin{definition}[Color data]
+  \label{def:colordata}
+  %\lean{DRBM.ColorData}
+  A finite set $A$ (colors); a probability vector $\pi$ on $A$ with all $\pi(a)>0$; for each
+  $i\in\{1,\dots,d\}$ a probability vector $\pi_i$ on $A\times A$ with both marginals equal to
+  $\pi$ (equation (2.1)); all numbers rational. Fix $N_0\ge1$ with $N_0\pi_i(a,b)\in\Z$ for all
+  $i,a,b$. A size $N$ is \emph{admissible} if $N_0\mid N$.
+\end{definition}
+
+\begin{definition}[The degree regular block model]
+  \label{def:model}
+  %\lean{DRBM.Omega, DRBM.model}
+  \uses{def:colordata}
+  For admissible $N$, $\Omega_N$ is the set of pairs $(\chi,\sigma)$ with $\chi:[N]\to A$ and
+  $\sigma=(\sigma_1,\dots,\sigma_d)$ permutations of $[N]$ such that, for all $i,a,b$,
+  \[
+    \#\{v\in[N]:\chi(v)=a,\ \chi(\sigma_i(v))=b\}=N\pi_i(a,b).
+  \]
+  The DRBM is the uniform probability measure on $\Omega_N$.
+\end{definition}
+
+\begin{lemma}[Sampling]
+  \label{lem:sampling}
+  %\lean{DRBM.sampling}
+  \uses{def:model}
+  Generate $(\chi,\sigma)$ in three stages: (1) $\chi$ uniform among maps with
+  $|\chi^{-1}(a)|=N\pi(a)$; (2) for each $i$ independently, $\tilde\chi_i$ uniform among maps with
+  $|\{v:\chi(v)=a,\tilde\chi_i(v)=b\}|=N\pi_i(a,b)$; (3) for each $i$ independently, $\sigma_i$
+  uniform among permutations with $\sigma_i(\tilde\chi_i^{-1}(b))=\chi^{-1}(b)$ for all $b$. Then
+  $(\chi,\sigma)$ is uniform on $\Omega_N$. In particular $\Omega_N\neq\emptyset$.
+\end{lemma}
+
+\begin{proof}
+  The map $(\chi,\sigma)\mapsto(\chi,\chi\circ\sigma_i)_i$ is a bijection onto the sequences of
+  choices, and the number of choices at stages (2) and (3) does not depend on the earlier choices.
+\end{proof}
+
+\begin{definition}[Operators]
+  \label{def:operators}
+  %\lean{DRBM.permRep, DRBM.Fix, DRBM.UN, DRBM.adjacency}
+  \uses{def:model, def:words}
+  $\sigma$ extends to a homomorphism $\Fd\to\mathrm{Sym}([N])$; $S_N(g)\delta_v=\delta_{\sigma(g)v}$;
+  $\Fix(g,\sigma)=\{v:\sigma(g)v=v\}$, so $\Tr S_N(g)=|\Fix(g,\sigma)|$. $U_N$ is the restriction of
+  $S_N$ to $\mathbf 1^\perp$, $A_N=\sum_{\ell\in S}S_N(\ell)$, and $A_N^\circ$ is the restriction
+  of $A_N$ to $\mathbf 1^\perp$. Then $\Tr U_N(g)=\Tr S_N(g)-1$.
+\end{definition}
+
+\begin{definition}[Transition matrices and cycle weights]
+  \label{def:transition}
+  %\lean{DRBM.Pi, DRBM.cycleWeight}
+  \uses{def:colordata, def:words}
+  $\Pi_{s_i}(a,c)=\pi_i(a,c)/\pi(a)$ and $\Pi_{s_i^{-1}}(a,c)=\pi_i(c,a)/\pi(a)$. For a cyclically
+  reduced $z=\ell_1\cdots\ell_n$,
+  $c(z):=\Tr(\Pi_{\ell_n}\Pi_{\ell_{n-1}}\cdots\Pi_{\ell_1})$.
+\end{definition}
+
+\begin{lemma}[Properties of $\Pi$ and $c$]
+  \label{lem:Pi-props}
+  %\lean{DRBM.Pi_stochastic, DRBM.Pi_adjoint, DRBM.cycleWeight_bounds}
+  \uses{def:transition}
+  Each $\Pi_\ell$ is stochastic, $\pi$ is stationary for it, and
+  $\pi(a)\Pi_\ell(a,c)=\pi(c)\Pi_{\ell^{-1}}(c,a)$, so $\Pi_{\ell^{-1}}=\Pi_\ell^*$ on
+  $\ell^2(\pi)$. Also $c(z)=\Tr(\Pi^*_{\ell_1}\cdots\Pi^*_{\ell_n})$ and $0\le c(z)\le|A|$.
+\end{lemma}
+
+\begin{proof}
+  Use (2.1); $\Pi_\ell^*=D_\pi^{-1}\Pi_\ell^TD_\pi$ preserves traces; products of stochastic matrices
+  are stochastic.
+\end{proof}
+
+\chapter{Fixed points as sums over quotient graphs (Section 3)}
+
+\begin{definition}[Quotient graphs, legal labelings, embeddings]
+  \label{def:quotient}
+  %\lean{DRBM.Quotient, DRBM.legalLabeling, DRBM.Embedding}
+  \uses{def:operators, def:colordata}
+  For a reduced word $w=\ell_1\cdots\ell_q\ne e$ read right to left: $m_j:=\ell_{q+1-j}$. For an
+  equivalence relation $\approx$ on $\Z/q\Z$, $\Gamma(w,\approx)$ is the directed labeled graph on
+  the classes, with an $i$-edge from $[j-1]$ to $[j]$ if $m_j=s_i$ and from $[j]$ to $[j-1]$ if
+  $m_j=s_i^{-1}$ (identical edges identified). $\approx$ is \emph{admissible} if each vertex is the
+  source and target of at most one $i$-edge for each $i$; $Q(w)$ is the set of admissible
+  relations. A \emph{legal labeling} is $\chi_\Gamma:V(\Gamma)\to A$ with
+  $\pi_i(\chi_\Gamma(x),\chi_\Gamma(y))>0$ for every $i$-edge $x\to y$. An \emph{embedding} into
+  $(\chi,\sigma)$ is an injective $\varphi:V(\Gamma)\to[N]$ preserving colors and satisfying
+  $\sigma_i(\varphi(x))=\varphi(y)$ for every $i$-edge $x\to y$.
+\end{definition}
+
+\begin{lemma}[Fixed-point decomposition]
+  \label{lem:fixed-decomp}
+  %\lean{DRBM.fix_decomposition}
+  \uses{def:quotient}
+  For every $w\neq e$ and $(\chi,\sigma)\in\Omega_N$,
+  $|\Fix(w,\sigma)|=\sum_{\approx\in Q(w)}\sum_{\chi_\Gamma}\#\{\text{embeddings of }(\Gamma(w,\approx),\chi_\Gamma)\text{ into }(\chi,\sigma)\}$.
+\end{lemma}
+
+\begin{proof}
+  \uses{def:quotient}
+  Send $v\in\Fix(w,\sigma)$ to the coincidence pattern of its walk $x_0,\dots,x_q=x_0$, the induced
+  labeling, and the injection $[j]\mapsto x_j$. The inverse construction sets $x_j=\varphi([j])$.
+\end{proof}
+
+\begin{lemma}[Prescribed arrows]
+  \label{lem:arrows}
+  %\lean{DRBM.prob_arrows}
+  \uses{lem:sampling}
+  Let $|\chi^{-1}(a)|=N\pi(a)$ and let $E$ be a compatible set of arrows (for each $i$ the sources
+  are distinct and so are the targets) with $|E|\le N\pi_*$. Let $e_{i,a,b}$ be the number of
+  $i$-arrows from color $a$ to color $b$, $\mathrm{out}_{i,a}=\sum_be_{i,a,b}$,
+  $\mathrm{in}_{i,a}=\sum_be_{i,b,a}$. Then
+  \[
+    \Prob(\text{all arrows of }E\text{ present}\mid\chi)=\prod_{i=1}^d
+    \frac{\prod_{a,b}\ff{N\pi_i(a,b)}{e_{i,a,b}}}
+         {\prod_a\ff{N\pi(a)}{\mathrm{out}_{i,a}}\ff{N\pi(a)}{\mathrm{in}_{i,a}}}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:sampling}
+  Condition on $\tilde\chi_i$ taking the forced values, then on $\sigma_i$ matching the prescribed
+  images.
+\end{proof}
+
+\begin{lemma}[Expected number of embeddings]
+  \label{lem:embeddings}
+  %\lean{DRBM.expected_embeddings}
+  \uses{lem:arrows, def:quotient}
+  If $N\pi_*\ge q$, then for every $\approx\in Q(w)$ and legal $\chi_\Gamma$ the expected number
+  of embeddings is
+  \[
+    \mathrm{Emb}_\Gamma(N)=\frac{\prod_a\ff{N\pi(a)}{v_a}\prod_{i,a,b}\ff{N\pi_i(a,b)}{e_{i,a,b}}}
+    {\prod_{i,a}\ff{N\pi(a)}{\mathrm{out}_{i,a}}\ff{N\pi(a)}{\mathrm{in}_{i,a}}},
+  \]
+  where $v_a$ is the number of vertices of color $a$ in $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:arrows}
+  Count color-preserving injections, multiply by the probability from Lemma~\ref{lem:arrows}, and
+  average over $\chi$.
+\end{proof}
+
+\begin{lemma}[Local structure]
+  \label{lem:local}
+  %\lean{DRBM.local_structure}
+  \uses{lem:arrows, def:operators, def:transition}
+  Fix $n\ge1$ and a function $f$ of the labels $(\xi_v(g))_{|g|\le n}$ with $|f|\le1$, where
+  $\xi_v(g)=\chi(\sigma(g)v)$. There is $C_n$ with: (a) $\Prob(v\text{ not }n\text{-good})\le C_n/N$
+  and $|\Ex[f(\xi_v)1_{v\ n\text{-good}}]-\Ex_\mu f|\le C_n/N$; (b) for distinct $v,v'$ and such
+  $f,f'$, $|\Ex[f(\xi_v)f'(\xi_{v'})]-\Ex_\mu f\,\Ex_\mu f'|\le C_n/N$. (Here $\mu$ is the Markov
+  labeling of Section~7; not needed for Sections 2--6.)
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:arrows}
+  Expose arrows one at a time and use Lemma~\ref{lem:arrows}.
+\end{proof}
+
+\chapter{Rationality and first-order limits (Section 4)}
+
+\begin{lemma}[Degree estimate]
+  \label{lem:degree}
+  %\lean{DRBM.degree_estimate}
+  For $q\ge1$ put $d_j=\min(d,\lfloor q/(j+1)\rfloor)$ and $D_q=2|A|\sum_{j=0}^{q-1}d_j$.
+  Then $\sum_{j=0}^{q-1}d_j\le q(1+\log d)$.
+\end{lemma}
+
+\begin{proof}
+  Compare with $\int_1^q\min(d,q/t)\,dt$.
+\end{proof}
+
+\begin{lemma}[Quotients contain a cycle]
+  \label{lem:cycle}
+  %\lean{DRBM.quotient_has_cycle}
+  \uses{def:quotient}
+  For $w\ne e$ reduced and $\approx\in Q(w)$, $\Gamma(w,\approx)$ is connected and $|E|\ge|V|$;
+  if $|E|=|V|$ then $\Gamma$ has exactly one cycle.
+\end{lemma}
+
+\begin{proof}
+  The walk covers $\Gamma$ and never reverses an edge. In a tree a non-reversing walk would have to
+  turn around at a farthest vertex.
+\end{proof}
+
+\begin{theorem}[Rationality of expected fixed points]
+  \label{thm:rationality}
+  %\lean{DRBM.rationality}
+  \uses{lem:fixed-decomp, lem:embeddings, lem:degree, lem:cycle}
+  For $w\in\Fd$ of length $q\ge1$ there is a polynomial $f_w$ of degree at most $D_q$ such that for
+  all admissible $N\ge q/\pi_*$,
+  \[
+    \Ex|\Fix(w,\sigma)|=\frac{f_w(1/N)}{g_q(1/N)},\qquad
+    g_q(x)=\prod_{a\in A}\prod_{j=1}^{q-1}\Bigl(1-\frac{jx}{\pi(a)}\Bigr)^{2d_j}.
+  \]
+  $g_q$ depends only on $q,d,\pi$, has $g_q(0)=1$ and degree at most $D_q$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:fixed-decomp, lem:embeddings, lem:degree, lem:cycle}
+  Each $\mathrm{Emb}_\Gamma$ has denominator dividing $\prod_a\prod_{j<q}(N\pi(a)-j)^{2d_j}$;
+  reverse the polynomials and use $|E|\ge|V|$.
+\end{proof}
+
+\begin{theorem}[First-order limit]
+  \label{thm:first-order}
+  %\lean{DRBM.first_order_limit}
+  \uses{thm:rationality}
+  For $w\in\Fd\setminus\{e\}$ the limit $\fix(w)=\lim_N\Ex|\Fix(w,\sigma)|$ exists, and
+  $\fix(gwg^{-1})=\fix(w)$.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:rationality}
+  The limit is $f_w(0)$; conjugation does not change $|\Fix|$.
+\end{proof}
+
+\begin{proposition}[Cycle formula]
+  \label{prop:cycle-formula}
+  %\lean{DRBM.cycle_formula}
+  \uses{def:transition, lem:Pi-props, lem:fixed-decomp, lem:embeddings, lem:cycle}
+  Let $w\in\cZ_t$ and write $w=u^k$ with $u$ not a proper power. Then
+  $\fix(w)=\sum_{j\mid k}c(u^j)$.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:fixed-decomp, lem:embeddings, lem:cycle, lem:Pi-props}
+  Only quotients with $|E|=|V|$ contribute; these are cycles with $j|u|$ vertices for $j\mid k$,
+  with leading coefficient the trace of a product of $\Pi$'s.
+\end{proof}
+
+\begin{lemma}[Repetition bijection]
+  \label{lem:repetition}
+  %\lean{DRBM.repetition_bijection}
+  \uses{def:words}
+  Let $t\ge1$. For $\alpha\in\cZ_t$ with $\alpha=u^k$ and $u$ not a proper power, and $j\mid k$,
+  put $\Phi(\alpha,j)=(u^j,k/j)$. Then $\Phi$ is a bijection from
+  $\{(\alpha,j):\alpha\in\cZ_t,\,j\mid k\}$ onto $\{(\beta,k'):\beta\in\cZ_m,\ mk'=t\}$, and
+  $\Phi(\alpha,j)=(\beta,k')$ implies $\alpha=\beta^{k'}$.
+\end{lemma}
+
+\begin{proof}
+  The inverse sends $(\beta,k')$ to $(\beta^{k'},j)$ where $\beta=u^j$ with $u$ the root of $\beta$.
+\end{proof}
+
+\chapter{Master inequalities (Section 5)}
+
+\begin{definition}[Matrix-valued polynomials]
+  \label{def:poly}
+  %\lean{DRBM.MatPoly, DRBM.MatPoly.eval, DRBM.MatPoly.normMax}
+  \uses{def:words}
+  $P=\sum_gP_g\otimes g\in M_D(\C)\otimes\C[\Fd]$, with $P(X)=\sum_gP_g\otimes X(g)$ for a unitary
+  representation $X$; degree $q_0=\max\{|g|:P_g\neq0\}$; $P^*=\sum P_g^*\otimes g^{-1}$;
+  $\|P\|_{\max}=\sup_X\|P(X)\|$ over all unitary representations $X$ of $\Fd$.
+\end{definition}
+
+\begin{lemma}[Interpolation (CGTV Lemma 4.2)]
+  \label{lem:interp}
+  %\lean{DRBM.interpolation}
+  Let $a>0$, $q\ge1$, $h$ a real polynomial of degree $\le q$, and $I\subset[0,a]$ with
+  $[0,a]\subset I+[-a/(4q^2),a/(4q^2)]$. Then $\max_{[0,a]}|h|\le2\sup_I|h|$.
+\end{lemma}
+
+\begin{proof}
+  Black box from CGTV (Markov-type inequality for polynomials). Not yet formalized.
+\end{proof}
+
+\begin{lemma}[Rational Markov inequality (CGTV Lemma 4.3)]
+  \label{lem:markov}
+  %\lean{DRBM.rational_markov}
+  Let $f,g$ be polynomials of degree $\le q$, $a>0$, $\rho=f/g$ with
+  $c:=\sup_{x,y\in[0,a]}|g(x)/g(y)|<\infty$. Then
+  $\max_{[0,a]}|\rho^{(m)}|\le m!\,(5cq^2/a)^m\max_{[0,a]}|\rho|$ for all $m\ge1$.
+\end{lemma}
+
+\begin{proof}
+  Black box from CGTV. Not yet formalized.
+\end{proof}
+
+\begin{lemma}[Support and moments (CGTV Lemma 4.9)]
+  \label{lem:support-moments}
+  %\lean{DRBM.support_of_moments}
+  Let $\nu$ be a compactly supported distribution and $\rho=\limsup_p|\nu(x^p)|^{1/p}$.
+  Then $\supp\nu\subset[-\rho,\rho]$.
+\end{lemma}
+
+\begin{proof}
+  Black box from CGTV. Not yet formalized.
+\end{proof}
+
+\begin{theorem}[Master inequality for polynomials]
+  \label{thm:master-poly}
+  %\lean{DRBM.master_poly}
+  \uses{thm:rationality, thm:first-order, lem:degree, lem:interp, lem:markov, def:poly}
+  Let $P$ be a nonzero self-adjoint polynomial of degree $q_0\ge1$ and $K=\|P\|_{\max}$. There are
+  $C\ge1$ and linear functionals $\nu_0,\nu_1,\dots$ on real polynomials such that for all
+  $q,m\ge1$, all $h$ of degree $\le q$ and all admissible $N$,
+  \[
+    \Bigl|\Ex\,\tr_{DN}h(P(S_N))-\sum_{j=0}^{m-1}\frac{\nu_j(h)}{N^j}\Bigr|
+    \le\frac{(Cqq_0(1+\log d))^{4m}}{N^m}\|h\|_K,
+  \]
+  with $|\nu_m(h)|\le(Cqq_0(1+\log d))^{4m}\|h\|_K$ and
+  $\nu_0(h)=\lim_N\Ex\,\tr_{DN}h(P(S_N))$.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:rationality, thm:first-order, lem:degree, lem:interp, lem:markov}
+  Write $\Ex\,\tr h(P(S_N))$ as a rational function $\Psi_h(1/N)$; the denominator is nearly
+  constant on $[0,1/M]$; apply interpolation and the rational Markov inequality; use Taylor's
+  theorem for $N\ge M$ and the trivial bound for $N<M$.
+\end{proof}
+
+\begin{theorem}[Master inequality for smooth functions]
+  \label{thm:master-smooth}
+  %\lean{DRBM.master_smooth}
+  \uses{thm:master-poly, thm:first-order}
+  The functionals $\nu_m$ extend to compactly supported distributions supported in $[-K,K]$, and for
+  smooth $h$ and $\hat h(\theta)=h(K\cos\theta)$,
+  \[
+    \Bigl|\Ex\,\tr_{DN}h(P(S_N))-\sum_{j=0}^{m-1}\frac{\nu_j(h)}{N^j}\Bigr|
+    \le\frac{Cq_0(1+\log d)^{4m}}{N^m}\|\hat h^{(4m+1)}\|_{L^2[0,2\pi]}.
+  \]
+  In particular $\nu_0(h)=(\tr_D\otimes\tau)(h(P(\lambda)))$ and $\supp\nu_0\subset\mathrm{spec}\,P(\lambda)$.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:master-poly, thm:first-order}
+  Expand $h$ in Chebyshev polynomials, use Cauchy--Schwarz and Parseval, then extend by density.
+\end{proof}
+
+\chapter{The adjacency matrix (Section 6)}
+
+\begin{definition}[Walk counts]
+  \label{def:walkcounts}
+  %\lean{DRBM.walkCount}
+  \uses{def:words}
+  For $q\ge0$ and $w\in\Fd$, $n_q(|w|)$ is the number of $(\ell_1,\dots,\ell_q)\in S^q$ with
+  $\ell_1\cdots\ell_q=w$ in $\Fd$. (It depends only on $|w|$.) For $p\ge1$ put
+  $n'_q(p)=n_q(p)+\sum_{m\ge1}(r-1)r^{m-1}n_q(p+2m)$.
+\end{definition}
+
+\begin{lemma}[Moments of $\nu_1$]
+  \label{lem:nu1-moments}
+  %\lean{DRBM.nu1_moment}
+  \uses{thm:master-poly, thm:rationality, thm:first-order, def:walkcounts}
+  For the adjacency polynomial ($D=1$, $q_0=1$, $K=2d$) and every $q\ge1$,
+  $\nu_1(x^q)=\sum_{w\ne e}n_q(|w|)\fix(w)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{thm:master-poly, thm:rationality, thm:first-order}
+  Expand $A_N^q=\sum S_N(\ell_1\cdots\ell_q)$, take trace and expectation, differentiate at $0$.
+\end{proof}
+
+\begin{lemma}[Conjugates of a cyclically reduced word]
+  \label{lem:conjugates}
+  %\lean{DRBM.count_conjugators}
+  \uses{def:words}
+  For $z\in\cZ_p$ and $m\ge0$, the number of reduced $u$ of length $m$ with $uzu^{-1}$ reduced is
+  $1$ if $m=0$ and $(r-1)r^{m-1}$ if $m\ge1$.
+\end{lemma}
+
+\begin{proof}
+  The last letter of $u$ avoids two letters; each earlier letter has $r$ choices.
+\end{proof}
+
+\begin{corollary}[Moments of $\nu_1$, grouped by cycle length]
+  \label{cor:nu1-grouped}
+  %\lean{DRBM.nu1_moment_grouped}
+  \uses{lem:nu1-moments, lem:conjugates, thm:first-order}
+  $\nu_1(x^q)=\sum_{p=1}^qn'_q(p)\sum_{z\in\cZ_p}\fix(z)$ for all $q\ge1$. (Equation (6.1).)
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:nu1-moments, lem:conjugates, thm:first-order}
+  Write each $w\ne e$ uniquely as $uzu^{-1}$ with $z$ cyclically reduced; $\fix(w)=\fix(z)$.
+\end{proof}
+
+\begin{definition}[Color non-backtracking matrix]
+  \label{def:B}
+  %\lean{DRBM.colorNB}
+  \uses{def:transition}
+  $B$ has rows and columns indexed by $S\times A$ with
+  $B_{(\ell,a),(\ell',c)}=1[\ell'\ne\ell^{-1}]\,\Pi_{\ell^{-1}}(a,c)$. Every row sums to $r$, so $r$
+  is an eigenvalue.
+\end{definition}
+
+\begin{lemma}[Traces of powers of $B$]
+  \label{lem:trace-B}
+  %\lean{DRBM.trace_B_pow}
+  \uses{def:B, def:transition, lem:Pi-props}
+  For every $n\ge1$, $\Tr B^n=\sum_{z\in\cZ_n}c(z)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:Pi-props}
+  Expand the trace as a sum over sequences $(\ell_j,a_j)$; the indicators force cyclic reducedness.
+\end{proof}
+
+\begin{lemma}[Cycle identity]
+  \label{lem:cycle-identity}
+  %\lean{DRBM.cycle_identity}
+  \uses{prop:cycle-formula, lem:repetition, lem:trace-B}
+  For every $p\ge1$, $\sum_{z\in\cZ_p}\fix(z)=\sum_{n\mid p}\Tr B^n$.
+\end{lemma}
+
+\begin{proof}
+  \uses{prop:cycle-formula, lem:repetition, lem:trace-B}
+  Apply Proposition~\ref{prop:cycle-formula}, reindex via the bijection $\Phi$, then use
+  Lemma~\ref{lem:trace-B}.
+\end{proof}
+
+\begin{lemma}[Generating function of walk counts]
+  \label{lem:walk-gf}
+  %\lean{DRBM.walk_generating_function}
+  \uses{def:walkcounts, lem:conjugates}
+  Let $y=y(t)$ be the power series with $y(0)=0$ and $y=t(1+ry^2)$. Then, as power series in $t$,
+  for $p\ge0$, $\sum_qn_q(p)t^q=\frac{1+ry^2}{1-y^2}\,y^p$, and for $p\ge1$,
+  $\sum_qn'_q(p)t^q=\frac{1+ry^2}{1-ry^2}\,y^p$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:conjugates}
+  First-passage decomposition gives $y=t+rty^2$; a walk to distance $p$ splits at its first visit
+  to the target.
+\end{proof}
+
+\begin{proposition}[Generating function of $\nu_1$]
+  \label{prop:nu1-gf}
+  %\lean{DRBM.nu1_generating_function}
+  \uses{cor:nu1-grouped, lem:walk-gf, lem:cycle-identity}
+  As formal power series in $t$, with $y=y(t)$,
+  \[
+    \sum_{q\ge1}\nu_1(x^q)t^q=\frac{1+ry^2}{1-ry^2}\sum_{m\ge1}\Tr\bigl[By^m(I-By^m)^{-1}\bigr].
+  \]
+\end{proposition}
+
+\begin{proof}
+  \uses{cor:nu1-grouped, lem:walk-gf, lem:cycle-identity}
+  Combine (6.1), the walk generating function and the cycle identity; $\sum_{m,n}y^{mn}\Tr B^n$
+  is the stated sum.
+\end{proof}
+
+\begin{example}[A check]
+  \label{ex:check}
+  %\lean{DRBM.check_d3}
+  \uses{prop:nu1-gf}
+  For one color and $d=3$ ($r=5$), $B$ has eigenvalues $5$, $1$ (three times) and $-1$ (twice);
+  the coefficient of $t^2$ on the right of Proposition~\ref{prop:nu1-gf} is
+  $\sum_\zeta(\zeta^2+\zeta)=36$, matching $24\cdot1+6\cdot2=36=\nu_1(x^2)$.
+\end{example}
+
+\begin{proof}
+  \uses{prop:nu1-gf}
+  Direct computation: a good first concrete test in Lean.
+\end{proof}
+
+\begin{theorem}[First-order support for the adjacency operator]
+  \label{thm:support-nu1}
+  %\lean{DRBM.support_nu1}
+  \uses{prop:nu1-gf, thm:master-smooth, lem:support-moments, def:B}
+  Let $E$ be the multiset of eigenvalues $\zeta$ of $B$ with $|\zeta|>\sqrt r$. Then every
+  $\zeta\in E$ is real, $\sqrt r<|\zeta|\le r$, and
+  $\supp\bigl(\nu_1-\sum_{\zeta\in E}\delta_{\lambda_\zeta}\bigr)\subset[-2\sqrt r,2\sqrt r]$,
+  where $\lambda_\zeta=\zeta+r/\zeta$. Moreover $2\sqrt r<|\lambda_\zeta|\le2d$ for $\zeta\in E$.
+\end{theorem}
+
+\begin{proof}
+  \uses{prop:nu1-gf, thm:master-smooth, lem:support-moments}
+  Write $\nu_1(h_t)$ as a holomorphic function of $t$; pull back via $t=y/(1+ry^2)$ on the disk
+  $|y|<r^{-1/2}$; locate poles of the right side; subtract the atoms; apply Cauchy's estimate and
+  Lemma~\ref{lem:support-moments}.
+\end{proof}
+
+\begin{definition}[$R_1$]
+  \label{def:R1}
+  %\lean{DRBM.R1}
+  \uses{def:B, thm:support-nu1}
+  Let $E^\circ$ be $E$ with one copy of $r$ removed and
+  $R_1=\max(\{2\sqrt r\}\cup\{|\lambda_\zeta|:\zeta\in E^\circ\})$.
+\end{definition}
+
+\begin{corollary}[Second eigenvalue]
+  \label{cor:second-eigenvalue}
+  %\lean{DRBM.second_eigenvalue_bound}
+  \uses{thm:support-nu1, thm:master-smooth, def:R1, def:operators}
+  For every $\varepsilon>0$, $\Prob(\|A_N^\circ\|\ge R_1+\varepsilon)=O_\varepsilon(1/N)$.
+\end{corollary}
+
+\begin{proof}
+  \uses{thm:support-nu1, thm:master-smooth}
+  Apply Theorem~\ref{thm:master-smooth} with $m=2$ to a smooth bump $h$ vanishing on
+  $[-R_1-\varepsilon/3,R_1+\varepsilon/3]$ and equal to $1$ outside $(-R_1-2\varepsilon/3,R_1+2\varepsilon/3)$,
+  after removing the constant eigenvector; then Markov's inequality.
+\end{proof}
+
+\begin{proposition}[Two colors]
+  \label{prop:two-colors}
+  %\lean{DRBM.two_colors}
+  \uses{def:B, def:R1, cor:second-eigenvalue}
+  Let $A=\{1,2\}$, $\pi$ uniform, $\theta\in(-1,1)$ rational, and for every $i$ let
+  $\pi_i(a,a)=(1+\theta)/4$ and $\pi_i(a,b)=(1-\theta)/4$ for $a\ne b$. Then $R_1=2\sqrt r$ if
+  $|\theta|\le r^{-1/2}$ and $R_1=r|\theta|+1/|\theta|$ if $|\theta|>r^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+  \uses{def:B, def:R1}
+  Here $B=M\otimes\Pi$ with $M=J-\Sigma$; the eigenvalues of $B$ are $r,r\theta,\pm1,\pm\theta$.
+\end{proof}
